@@ -1,1 +1,55 @@
-hello this is program number 1 
+import time
+import matplotlib.pyplot as plt
+
+def binary_search(arr, low, high, key):
+    while low <= high:
+        mid = (low + high) // 2
+
+        if arr[mid] == key:
+            return mid
+        elif arr[mid] < key:
+            low = mid + 1
+        else:
+            high = mid - 1
+
+    return -1
+
+n_values = []
+times = []
+
+runs = int(input("Enter number of runs: "))
+
+for _ in range(runs):
+    n = int(input("Enter number of elements (n): "))
+
+    print("Enter the elements separated by space:")
+    arr = list(map(int, input().split()))
+    arr.sort()
+
+    key = int(input("Enter key to search: "))
+
+    start = time.time()
+
+    for _ in range(10000):
+        pos = binary_search(arr, 0, len(arr) - 1, key)
+
+    end = time.time()
+
+    if pos != -1:
+        print(f"Key {key} found at position {pos}")
+    else:
+        print(f"Key {key} not found")
+
+    taken = (end - start) * 1000
+
+    print(f"Time taken = {taken:.4f} milliseconds\n")
+
+    n_values.append(n)
+    times.append(taken)
+
+plt.plot(n_values, times, 'o-')
+plt.xlabel("Number of Elements (n)")
+plt.ylabel("Time Taken (ms)")
+plt.title("Binary Search Time Complexity")
+plt.grid(True)
+plt.show()
